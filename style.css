@@ -1,0 +1,133 @@
+/* ====== Reset ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ====== Page Layout ====== */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+header h1 {
+  margin-bottom: 20px;
+}
+
+/* ====== Calculator Container ====== */
+.calculator {
+  background-color: #222;
+  padding: 20px;
+  border-radius: 12px;
+  width: 380px; /* widened to fit all buttons */
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* ====== Display ====== */
+.display {
+  background-color: #000;
+  color: #0f0;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: right;
+  min-height: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.previous-operand {
+  font-size: 1rem;
+  color: #aaa;
+}
+
+.current-operand {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* ====== Buttons Grid ====== */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 5px;
+}
+
+/* Uniform button sizing */
+.buttons button {
+  width: 100%;
+  height: 70px;
+}
+
+/* Keep AC and DEL same size */
+button[data-action="clear"],
+button[data-action="delete"] {
+  height: 70px;
+}
+
+/* ====== Button Styling ====== */
+button {
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #333;
+  color: white;
+  transition: 0.2s;
+}
+
+button:hover {
+  background-color: #555;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Special Buttons */
+button[data-action="clear"] {
+  background-color: #b30000;
+}
+
+button[data-action="clear"]:hover {
+  background-color: #cc0000;
+}
+
+button[data-action="delete"] {
+  background-color: #b36b00;
+}
+
+button[data-action="delete"]:hover {
+  background-color: #cc7a00;
+}
+
+button[data-action="equals"] {
+  background-color: #0066cc;
+}
+
+button[data-action="equals"]:hover {
+  background-color: #0077e6;
+}
+
+/* Span 2 columns */
+.span-2 {
+  grid-column: span 2;
+}
+
+/* ====== Footer ====== */
+footer {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #555;
+}
